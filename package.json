@@ -1,0 +1,31 @@
+{
+  "name": "rsform-mrz-scanner",
+  "version": "1.0.0",
+  "description": "RSForm integration for mrz-scanner to automatically extract passport information from scanned documents",
+  "main": "src/rsform-mrz-integration.js",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:54974/git/thiernoboca/ocr"
+  },
+  "keywords": [
+    "mrz",
+    "scanner",
+    "passport",
+    "ocr",
+    "rsform",
+    "form",
+    "automation",
+    "machine-readable-zone"
+  ],
+  "author": "",
+  "license": "AGPL-3.0",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
