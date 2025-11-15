@@ -1,0 +1,55 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Composer
+/vendor/
+composer.lock
+
+# Logs
+/backend/logs/*.log
+*.log
+
+# Uploaded files
+/backend/uploads/*
+!/backend/uploads/.gitkeep
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Build files
+/node_modules/
+/dist/
+/build/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Test coverage
+/coverage/
+/.phpunit.result.cache
+
+# Security
+*.key
+*.pem
+*.crt
+secrets.json

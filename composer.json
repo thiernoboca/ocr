@@ -1,0 +1,40 @@
+{
+    "name": "ocr-system/document-capture",
+    "description": "Système complet de capture et OCR de documents avec Dynamsoft, PassportEye et Tesseract",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "OCR System",
+            "email": "admin@example.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-gd": "*",
+        "ext-fileinfo": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "OCRSystem\\": "backend/lib/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit tests/",
+        "check-requirements": [
+            "@php -r \"echo 'PHP Version: ' . phpversion() . PHP_EOL;\"",
+            "@php -r \"echo 'GD Extension: ' . (extension_loaded('gd') ? 'OK' : 'MISSING') . PHP_EOL;\"",
+            "@php -r \"echo 'OpenSSL Extension: ' . (extension_loaded('openssl') ? 'OK' : 'MISSING') . PHP_EOL;\"",
+            "@php -r \"echo 'FileInfo Extension: ' . (extension_loaded('fileinfo') ? 'OK' : 'MISSING') . PHP_EOL;\""
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}

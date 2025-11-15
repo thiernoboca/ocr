@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Capture et OCR de Documents</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Dynamsoft Document Normalizer SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-core@3.0.30/dist/core.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-license@3.0.20/dist/license.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-document-normalizer@2.0.20/dist/ddn.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-capture-vision-router@2.0.30/dist/cvr.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dynamsoft-camera-enhancer@4.0.1/dist/dce.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Système de Capture et OCR de Documents</h1>
+            <p class="subtitle">Capture en direct ou téléchargement de fichiers</p>
+        </header>
+
+        <div class="mode-selector">
+            <button id="liveBtn" class="mode-btn active">📷 Capture en Direct</button>
+            <button id="uploadBtn" class="mode-btn">📁 Télécharger un Fichier</button>
+        </div>
+
+        <!-- Live Capture Mode -->
+        <div id="liveMode" class="mode-content active">
+            <div class="camera-container">
+                <div id="cameraViewContainer"></div>
+                <div class="camera-controls">
+                    <button id="captureBtn" class="btn btn-primary">📸 Capturer le Document</button>
+                    <button id="switchCameraBtn" class="btn btn-secondary">🔄 Changer de Caméra</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Mode -->
+        <div id="uploadMode" class="mode-content">
+            <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <p class="upload-text">Cliquez ou glissez un fichier ici</p>
+                    <p class="upload-hint">Formats supportés: JPG, PNG, PDF</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview and Results -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2>Résultats</h2>
+
+            <div class="preview-container">
+                <h3>Aperçu de l'Image</h3>
+                <canvas id="previewCanvas"></canvas>
+            </div>
+
+            <div class="ocr-controls">
+                <h3>Options de Traitement</h3>
+                <div class="control-group">
+                    <label>
+                        <input type="radio" name="ocrType" value="passport" checked>
+                        Passeport / ID (PassportEye)
+                    </label>
+                    <label>
+                        <input type="radio" name="ocrType" value="general">
+                        Document Général (Tesseract)
+                    </label>
+                </div>
+                <button id="processBtn" class="btn btn-primary">🔍 Traiter avec OCR</button>
+            </div>
+
+            <div id="ocrResults" class="ocr-results" style="display: none;">
+                <h3>Données Extraites</h3>
+                <pre id="ocrData"></pre>
+                <div class="result-actions">
+                    <button id="downloadJsonBtn" class="btn btn-secondary">💾 Télécharger JSON</button>
+                    <button id="copyBtn" class="btn btn-secondary">📋 Copier</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="spinner" style="display: none;">
+            <div class="spinner-circle"></div>
+            <p>Traitement en cours...</p>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <!-- Privacy Notice -->
+    <footer class="privacy-notice">
+        <p>🔒 Conformité RGPD: Les images sont traitées de manière sécurisée et supprimées après traitement. Aucune donnée n'est stockée de façon permanente.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
